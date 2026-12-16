@@ -9,7 +9,7 @@ Your progress is saved on the phone only. It does not sync with the Claude versi
 2. Make a new repository, for example `study-dashboard`, and set it to **Public**.
    (GitHub Pages is free only for public repositories. Your progress is never uploaded, it stays on your phone.)
 3. Choose **Add file > Upload files** and drag in everything from this folder:
-   `index.html`, `manifest.webmanifest`, `sw.js`, `paper.jpg`, `paper-top.jpg`, and the `fonts` and `icons` folders.
+   every file in this folder (there are no subfolders, so select all with Ctrl+A and drag them in).
    Press **Commit changes**.
 4. Open **Settings > Pages**. Under "Branch", pick `main` and `/ (root)`, then press **Save**.
 5. After a minute, the page shows your link, like `https://yourname.github.io/study-dashboard/`.
