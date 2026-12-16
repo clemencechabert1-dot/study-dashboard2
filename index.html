@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study dashboard</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c2407a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{color-scheme:light}
+:root{--shade:linear-gradient(transparent,transparent);--flowers:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23f6cfdc'%3E%3Ccircle cx='16' cy='10' r='4.5'/%3E%3Ccircle cx='22' cy='14.500' r='4.5'/%3E%3Ccircle cx='20' cy='21' r='4.5'/%3E%3Ccircle cx='12' cy='21' r='4.5'/%3E%3Ccircle cx='10' cy='14.500' r='4.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.500' fill='%23fbe2b0'/%3E%3Cg fill='%23dccdfb'%3E%3Ccircle cx='48' cy='44' r='3'/%3E%3Ccircle cx='52' cy='47' r='3'/%3E%3Ccircle cx='50.500' cy='51.500' r='3'/%3E%3Ccircle cx='45.500' cy='51.500' r='3'/%3E%3Ccircle cx='44' cy='47' r='3'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='2' fill='%23fbe2b0'/%3E%3C/svg%3E");--flowers-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23733d60'%3E%3Ccircle cx='16' cy='10' r='4.5'/%3E%3Ccircle cx='22' cy='14.500' r='4.5'/%3E%3Ccircle cx='20' cy='21' r='4.5'/%3E%3Ccircle cx='12' cy='21' r='4.5'/%3E%3Ccircle cx='10' cy='14.500' r='4.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.500' fill='%237a6230'/%3E%3Cg fill='%235e3350'%3E%3Ccircle cx='48' cy='44' r='3'/%3E%3Ccircle cx='52' cy='47' r='3'/%3E%3Ccircle cx='50.500' cy='51.500' r='3'/%3E%3Ccircle cx='45.500' cy='51.500' r='3'/%3E%3Ccircle cx='44' cy='47' r='3'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='2' fill='%237a6230'/%3E%3C/svg%3E");--bloom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23f4a3c0'%3E%3Ccircle cx='12' cy='5.500' r='5'/%3E%3Ccircle cx='18.200' cy='10' r='5'/%3E%3Ccircle cx='15.800' cy='17.300' r='5'/%3E%3Ccircle cx='8.200' cy='17.300' r='5'/%3E%3Ccircle cx='5.800' cy='10' r='5'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='4' fill='%23f6c445'/%3E%3C/svg%3E");--bg:#fff0f5;--dot:#f6cfdc;--card:#fffafc;--ink:#3a1f33;--soft:#7a4f6a;--line:#f3c9da;--accent:#c2407a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--shade),url(paper-top.jpg) 0 0/100% auto no-repeat,url(paper.jpg) 0 0/100% auto repeat-y #ece3d2;color:var(--ink);font:17px/1.5 'Comic Neue','Chalkboard SE','Comic Sans MS',system-ui,sans-serif;padding:20px}
+main{max-width:920px;margin:0 auto;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+section,header{min-width:0;background:var(--card);border:3px solid var(--ink);border-radius:8px 11px 7px 10px/10px 7px 11px 8px;box-shadow:6px 6px 0 var(--accent);padding:20px}
+.wide{grid-column:1/-1}
+h1::before,h2::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.35em;vertical-align:-.08em;background:var(--bloom) center/contain no-repeat}
+h1{margin:0;font-size:28px}h2{margin:0 0 12px;font-size:18px}
+button,select,input{font:inherit;color:inherit;background:transparent;border:2px solid var(--ink);border-radius:6px 8px 5px 7px/7px 5px 8px 6px;padding:8px 14px;min-height:44px}
+button{cursor:pointer}button.main{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700}
+button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+select{width:100%;background:var(--card)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.soft{color:var(--soft);font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+:root{--found:#cfdcf7;--anat:#f6cfdc;--math:#fbe2b0;--arts:#cbe8cb;--eng:#c6e7eb;--comm:#ddd0f3;--na:#ece6dc}
+.scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:10px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+#sched{display:grid;grid-template-columns:44px repeat(7,minmax(96px,1fr));min-width:720px;position:relative}
+#sched .day{font-weight:700;color:var(--accent);padding:0 4px 6px}
+#sched .col{position:relative;border-left:1px solid var(--line)}
+#sched .hr{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+#sched .t{position:absolute;right:6px;font-size:12px;font-weight:700;color:var(--soft);transform:translateY(-50%)}
+#sched .b{position:absolute;left:4px;right:4px;overflow:hidden;font-size:12px;line-height:14px;padding:2px 6px;border-radius:5px 7px 4px 6px/6px 4px 7px 5px}
+#sched .b strong{display:block}
+#sched .class{background:var(--c);border:2px solid var(--ink)}
+#sched .class strong{font-size:15px;line-height:17px}
+#sched .study{background:repeating-linear-gradient(45deg,var(--c) 0 7px,color-mix(in srgb,var(--c) 55%,var(--card)) 7px 14px);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--accent)}
+#sched .na{background:var(--na);border:1px solid var(--line);color:var(--soft)}
+#tree .fly{animation:drift 7s ease-in-out infinite}
+#tree .fly2{animation-duration:9s;animation-delay:-3s;animation-direction:reverse}
+#tree .fly3{animation-duration:8s;animation-delay:-5s}
+#tree .wing{transform-box:fill-box;transform-origin:center;animation:flap .18s ease-in-out infinite alternate}
+
+
+
+
+@keyframes drift{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-10px)}50%{transform:translate(4px,-20px)}75%{transform:translate(-12px,-8px)}}
+@keyframes flap{to{transform:scaleX(.3)}}
+
+@media (prefers-reduced-motion:reduce){#tree .fly,#tree .wing{animation:none}}
+#ankigrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+@media (max-width:655px){#hoursbox{order:1}#hoursbox~section:not(#forestbox){order:2}}
+#ankigrid .wd{font-size:13px;font-weight:700;color:var(--soft)}
+#ankigrid button{padding:0;min-height:44px;width:100%;font-weight:700}
+#ankigrid button.done{background:var(--accent);border-color:var(--accent);color:var(--card)}
+#ankigrid button.today{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent)}
+#ankigrid button:disabled{opacity:.35;cursor:default}
+#forest{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;padding:8px 8px 0;border-bottom:10px solid #8a6248;border-radius:6px 8px 5px 7px/7px 5px 8px 6px;min-height:84px}
+#forest svg{width:48px;height:64px;display:block}
+#forest .tree{border:0;padding:0;min-height:0;background:none;border-radius:6px}
+#forest .tree.arm{outline:2px dashed var(--accent);opacity:.6}
+#sched .brk{border:2px dashed var(--accent);background:var(--card);color:var(--soft);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0}
+</style>
+</head>
+<body>
+<main>
+<header class="wide">
+<h1>Study dashboard</h1>
+<div class="soft">Winter 2027 · Target GPA 3.7 · <span id="total"></span></div>
+<div class="soft" id="sync" aria-live="polite">Saved on this phone</div>
+</header>
+
+<section class="wide" id="week">
+<h2>Weekly schedule</h2>
+<p class="soft" style="margin:-6px 0 12px">Solid = class · Striped = study · Plain = not available · Dashed = break</p>
+<div class="scroll"><div id="sched"></div></div>
+</section>
+
+<section style="text-align:center">
+<h2>Study stopwatch</h2>
+<div id="clock" role="timer" style="font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0">0:00</div>
+<div style="display:flex;justify-content:center;align-items:flex-end;margin-bottom:8px">
+<svg id="tree" viewBox="0 0 200 170" role="img" aria-label="A tree that grows during your focus session, then a second tree beside it, with butterflies fluttering around" style="width:58%;max-width:190px;height:auto">
+<ellipse cx="100" cy="160" rx="60" ry="8" fill="#8a6248"/>
+<g id="plant">
+<path d="M94 160L97 90H103L106 160Z" fill="#7a4f32"/>
+<g id="leaves"><circle cx="100" cy="55" r="34" fill="#3f9a5a"/><circle cx="72" cy="80" r="26" fill="#55b06d"/><circle cx="128" cy="80" r="26" fill="#4aa663"/><circle cx="100" cy="88" r="26" fill="#63bd7a"/></g>
+</g>
+<g id="tree2" transform="translate(140 0)" style="display:none"><ellipse cx="100" cy="160" rx="60" ry="8" fill="#8a6248"/><g id="plant2"><path d="M94 160L97 90H103L106 160Z" fill="#7a4f32"/><g id="leaves2"><circle cx="100" cy="55" r="34" fill="#3f9a5a"/><circle cx="72" cy="80" r="26" fill="#55b06d"/><circle cx="128" cy="80" r="26" fill="#4aa663"/><circle cx="100" cy="88" r="26" fill="#63bd7a"/></g></g><g id="birds"></g></g>
+<g transform="translate(36 66)"><g class="fly"><g class="wing" fill="#f4a3c0" stroke="#3a1f33" stroke-width=".6"><ellipse cx="-4.5" cy="-2" rx="4.5" ry="5"/><ellipse cx="-3.5" cy="4" rx="3" ry="3.5"/><ellipse cx="4.5" cy="-2" rx="4.5" ry="5"/><ellipse cx="3.5" cy="4" rx="3" ry="3.5"/></g><ellipse rx="1.2" ry="6" fill="#3a1f33"/></g></g>
+<g transform="translate(164 48)"><g class="fly fly2"><g class="wing" fill="#f6c445" stroke="#3a1f33" stroke-width=".6"><ellipse cx="-4.5" cy="-2" rx="4.5" ry="5"/><ellipse cx="-3.5" cy="4" rx="3" ry="3.5"/><ellipse cx="4.5" cy="-2" rx="4.5" ry="5"/><ellipse cx="3.5" cy="4" rx="3" ry="3.5"/></g><ellipse rx="1.2" ry="6" fill="#3a1f33"/></g></g>
+<g transform="translate(152 128)"><g class="fly fly3"><g class="wing" fill="#b9a3f0" stroke="#3a1f33" stroke-width=".6"><ellipse cx="-4.5" cy="-2" rx="4.5" ry="5"/><ellipse cx="-3.5" cy="4" rx="3" ry="3.5"/><ellipse cx="4.5" cy="-2" rx="4.5" ry="5"/><ellipse cx="3.5" cy="4" rx="3" ry="3.5"/></g><ellipse rx="1.2" ry="6" fill="#3a1f33"/></g></g>
+</svg>
+</div>
+<label class="soft" for="course">Studying</label>
+<select id="course"></select>
+<div class="row" style="margin-top:12px">
+<button class="main" id="start">Start</button>
+<button id="finish">Finish</button>
+<button id="reset">Reset</button>
+</div>
+<p class="soft" id="msg" aria-live="polite">Study as long as you like. Your tree is fully grown after 30 minutes, a second tree is fully grown at an hour, then a bird lands every 15 minutes. Press Finish to plant it and count the time.</p>
+</section>
+
+<section id="hoursbox">
+<h2>This week's study hours</h2>
+<div id="hours"></div>
+<button id="clear">Reset this week</button>
+</section>
+
+<section class="wide" id="forestbox">
+<h2>My forest</h2>
+<p class="soft" id="forestnote" style="margin:-6px 0 12px"></p>
+<div id="forest" role="group"></div>
+</section>
+
+<section class="wide" id="ankibox">
+<h2>Anki reviews</h2>
+<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
+<button id="ankiprev" aria-label="Previous month">‹</button>
+<strong id="ankimonth" style="font-size:20px"></strong>
+<button id="ankinext" aria-label="Next month">›</button>
+</div>
+<div id="ankigrid"></div>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:12px">
+<p id="ankistats" aria-live="polite" style="margin:0"></p>
+<button class="main" id="ankitoday">I did my reviews today</button>
+</div>
+<p class="soft" style="margin:8px 0 0">Tap any past day to mark or unmark it.</p>
+</section>
+
+<section class="wide">
+<h2>My grades</h2>
+<div id="standing" aria-live="polite"></div>
+<form id="markform" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:end">
+<label class="soft" style="flex:1 1 180px">Course<select id="mcourse"></select></label>
+<label class="soft" style="flex:1 1 160px">Assessment<input id="mname" placeholder="Midterm" style="display:block;width:100%"></label>
+<label class="soft">My mark %<input id="mscore" type="number" min="0" max="100" step="0.01" required style="display:block;width:110px"></label>
+<label class="soft">Weight %<input id="mweight" type="number" min="0.01" max="100" step="0.01" required style="display:block;width:110px"></label>
+<button class="main">Add mark</button>
+</form>
+<p class="soft" id="markmsg" aria-live="polite">Weights come from your course outline. The target for each course is the grade chosen under GPA goals.</p>
+<div id="marks"></div>
+</section>
+
+<section class="wide">
+<h2>GPA goals</h2>
+<div id="grades"></div>
+<p style="font-size:20px;margin:12px 0 0" aria-live="polite"><strong id="gpa"></strong></p>
+<p class="soft">Targets: A in Anatomy and A- in the rest. Change a grade to see its effect. A = 90–100%, A- = 85–89%, B+ = 80–84%, B = 75–79%, B- = 70–74%.</p>
+</section>
+
+</main>
+<script>
+const COURSES=[["Anatomy",10],["Med math",4.5],["Foundations",4.5],["Nursing Arts",3.5],["English",3],["Communication",1.75]];
+
+
+
+const $=id=>document.getElementById(id);
+const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toDateString()};
+let state={week:monday(),mins:{},goals:[
+ {t:"Review Anki cards every day",d:false},
+ {t:"Make cards after each Anatomy class",d:false},
+ {t:"Draw and explain from memory on Thursday",d:false},
+ {t:"Do practice questions on Sunday",d:false},
+ {t:"Score 90% or higher in Anatomy",d:false}]};
+let hadLocal=false;
+try{const raw=localStorage.getItem("study-dash");hadLocal=!!raw;Object.assign(state,JSON.parse(raw||"{}"))}catch(e){}
+function save(){state.t=Date.now();try{localStorage.setItem("study-dash",JSON.stringify(state))}catch(e){}if(window.onSaved)window.onSaved()}
+function roll(){if(state.week!==monday()){state.week=monday();state.mins={};try{localStorage.setItem("study-dash",JSON.stringify(state))}catch(e){}}}
+let dur=25,left=25*60,end=null,timer=null,audio=null;
+const TK='<rect x="27" y="45" width="6" height="33" fill="#7a4f32"/>';
+const TREES=[
+["Oak",TK+'<circle cx="30" cy="28" r="18" fill="#3f9a5a"/><circle cx="17" cy="40" r="12" fill="#55b06d"/><circle cx="43" cy="40" r="12" fill="#4aa663"/>'],
+["Pine",'<rect x="27" y="60" width="6" height="18" fill="#7a4f32"/><path d="M30 6L46 34H14ZM30 20L50 50H10ZM30 34L54 64H6Z" fill="#2f7a48"/>'],
+["Cherry blossom",TK+'<circle cx="30" cy="28" r="17" fill="#f4a3c0"/><circle cx="17" cy="40" r="12" fill="#f7bcd2"/><circle cx="43" cy="40" r="12" fill="#f29bbb"/><circle cx="24" cy="24" r="2" fill="#fff"/><circle cx="38" cy="34" r="2" fill="#fff"/>'],
+["Birch",'<rect x="27" y="35" width="6" height="43" fill="#f3efe6" stroke="#3a1f33" stroke-width=".8"/><path d="M27 54h3M30 63h3M27 71h4" stroke="#3a1f33" stroke-width="1.5"/><ellipse cx="30" cy="28" rx="15" ry="22" fill="#8cc63f"/>'],
+["Palm",'<path d="M30 78Q26 50 33 24" stroke="#9a6b42" stroke-width="5" fill="none"/><path d="M33 24Q20 14 6 26M33 24Q46 14 56 26M33 24Q22 27 15 42M33 24Q44 27 50 42M33 24Q33 12 27 5" stroke="#3f9a5a" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+["Maple",TK+'<circle cx="30" cy="27" r="18" fill="#e0662c"/><circle cx="16" cy="40" r="12" fill="#f08a3a"/><circle cx="44" cy="40" r="12" fill="#d14a2a"/>'],
+["Willow",TK+'<ellipse cx="30" cy="30" rx="24" ry="18" fill="#7fb85a"/><path d="M9 34v26M17 40v30M25 43v26M35 43v26M43 40v30M51 34v26" stroke="#7fb85a" stroke-width="4" stroke-linecap="round"/>'],
+["Cypress",'<rect x="28" y="66" width="4" height="12" fill="#7a4f32"/><ellipse cx="30" cy="38" rx="10" ry="31" fill="#2d6a4f"/>'],
+["Apple",TK+'<circle cx="30" cy="30" r="21" fill="#4aa663"/><circle cx="21" cy="26" r="3" fill="#d63a3a"/><circle cx="37" cy="22" r="3" fill="#d63a3a"/><circle cx="33" cy="38" r="3" fill="#d63a3a"/><circle cx="20" cy="40" r="3" fill="#d63a3a"/>'],
+["Snowy fir",'<rect x="27" y="60" width="6" height="18" fill="#7a4f32"/><path d="M30 6L46 34H14ZM30 20L50 50H10ZM30 34L54 64H6Z" fill="#2f6b5a"/><path d="M30 6L37 19H23ZM30 20L37 31H23ZM30 34L37 45H23Z" fill="#fff"/>']];
+const BIG=[[100,24],[70,50],[130,50],[84,34],[116,34],[52,76],[148,76],[100,60],[78,98],[122,98],[100,88],[62,64]],SMALL=[[30,12],[16,30],[44,30],[23,19],[37,19],[8,40],[52,40],[30,32],[18,48],[42,48],[30,46],[12,36]],BCOL=["#5b8fd6","#e0662c","#f6c445","#b9a3f0"];
+const birdsFor=sec=>sec>3600?Math.floor((sec-3600)/900):0;
+const birdsSvg=(n,spots,s)=>spots.slice(0,n).map((p,i)=>`<g transform="translate(${p[0]} ${p[1]}) scale(${i%2?-s:s} ${s})" stroke="#3a1f33" stroke-width=".6"><path d="M-5 -1L-11 -5L-10 1Z" fill="${BCOL[i%4]}"/><ellipse rx="6" ry="4.5" fill="${BCOL[i%4]}"/><circle cx="5" cy="-3.5" r="3" fill="${BCOL[i%4]}"/><path d="M7.6 -3.8L11 -3L7.6 -2.2Z" fill="#f6c445"/><circle cx="6" cy="-4" r=".8" fill="#3a1f33" stroke="none"/></g>`).join("");
+let armedTree=null,treeTm=null;
+$("forest").onclick=e=>{
+ const b=e.target.closest("button.tree");if(!b)return;const i=+b.dataset.i;clearTimeout(treeTm);
+ if(armedTree!==i){armedTree=i;drawForest();treeTm=setTimeout(()=>{armedTree=null;drawForest()},4000);return}
+ armedTree=null;(state.forest||[]).splice(i,1);save();drawForest();
+};
+function drawForest(){
+ const f=state.forest||[],box=$("forest");
+ box.innerHTML=f.map((t,i)=>{const lab=`${TREES[t.k%TREES.length][0]}${t.b?` with ${t.b} bird${t.b>1?"s":""}`:""} · ${t.m} min of ${t.c} · ${new Date(t.d).toLocaleDateString()}`;return `<button type="button" class="tree${armedTree===i?" arm":""}" data-i="${i}" aria-label="${lab}. ${armedTree===i?"Press again to remove":"Press twice to remove"}"><svg viewBox="0 0 60 80" aria-hidden="true"><title>${lab}</title>${TREES[t.k%TREES.length][1]}${birdsSvg(t.b||0,SMALL,.8)}</svg></button>`}).join("");
+ box.setAttribute("aria-label",`Forest of ${f.length} trees`);
+ const kinds=new Set(f.map(t=>t.k%TREES.length)).size;
+ if(armedTree!==null&&f[armedTree]){$("forestnote").textContent="Press that tree again to remove it from your forest.";return}
+ $("forestnote").textContent=f.length?`${f.length} tree${f.length>1?"s":""} grown · ${kinds} of ${TREES.length} kinds found · ${+(f.reduce((a,t)=>a+t.m,0)/60).toFixed(2)} focus hours`:`Each finished study session plants one of ${TREES.length} kinds of tree here.`;
+}
+
+function drawHours(){
+ roll();let done=0,goal=0;$("hours").innerHTML="";
+ for(const [n,g] of COURSES){
+  const m=state.mins[n]||0;done+=m/60;goal+=g;
+  const el=document.createElement("div");el.style.marginBottom="12px";
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${n}</strong><span class="soft" style="margin-left:auto">${+(m/60).toFixed(2)} of ${g} h</span><button aria-label="Remove 30 minutes from ${n}">−</button><button aria-label="Add 30 minutes to ${n}">+</button></div><div class="bar"><i style="width:${Math.min(100,m/60/g*100)}%"></i></div>`;
+  const [a,b]=el.querySelectorAll("button");
+  a.onclick=()=>log(n,-30);b.onclick=()=>log(n,30);
+  $("hours").append(el);
+ }
+ $("total").textContent=`${+done.toFixed(2)} of ${goal} study hours this week`;
+}
+function log(n,m){roll();state.mins[n]=Math.max(0,(state.mins[n]||0)+m);save();drawHours()}
+
+
+function grow(){
+ const e=elapsed(),p=mode==="watch"?Math.min(1,e/1800):1-left/(dur*60),p2=Math.max(0,Math.min(1,(e-1800)/1800)),two=mode==="watch"&&e>1800,svg=$("tree");
+ $("tree2").style.display=two?"":"none";svg.setAttribute("viewBox",two?"20 0 300 170":"0 0 200 170");svg.style.width=two?"90%":"58%";svg.style.maxWidth=two?"285px":"190px";
+ $("plant2").setAttribute("transform",`translate(100 160) scale(${.3+.7*p2}) translate(-100 -160)`);
+ $("leaves2").setAttribute("transform",`translate(100 90) scale(${.2+.8*p2}) translate(-100 -90)`);
+ $("plant").setAttribute("transform",`translate(100 160) scale(${.3+.7*p}) translate(-100 -160)`);
+ $("leaves").setAttribute("transform",`translate(100 90) scale(${.2+.8*p}) translate(-100 -90)`);
+}
+let mode="watch",watchMs=0,wStart=null,shownBirds=0;
+function elapsed(){return Math.floor((watchMs+(wStart?Date.now()-wStart:0))/1000)}
+function show(){grow();let txt;if(mode==="watch"){const e=elapsed(),hh=Math.floor(e/3600),mm=Math.floor(e%3600/60),ss=String(e%60).padStart(2,"0");txt=hh?`${hh}:${String(mm).padStart(2,"0")}:${ss}`:`${mm}:${ss}`}else txt=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;$("clock").textContent=txt;const nb=mode==="watch"?birdsFor(elapsed()):0;if(nb!==shownBirds){shownBirds=nb;$("birds").innerHTML=birdsSvg(nb,BIG,1)}const run=!!(end||wStart);document.title=run?`${txt} · Study`:"Study dashboard"}
+function plant(n,b){const c=$("course").value,k=Math.floor(Math.random()*TREES.length),t={k,c,m:n,d:Date.now()};if(b)t.b=b;(state.forest=state.forest||[]).push(t);log(c,n);drawForest();return [k,c]}
+function resetWatch(){clearInterval(timer);wStart=null;watchMs=0;$("start").textContent="Start";show()}
+function setMode(m){if(end||wStart)return;mode=m;$("mTimer").setAttribute("aria-pressed",m==="timer");$("mWatch").setAttribute("aria-pressed",m==="watch");$("minsrow").style.display=m==="watch"?"none":"";$("finish").hidden=m!=="watch";$("msg").textContent=m==="watch"?"Study as long as you like. Your tree is fully grown after an hour, then a bird lands every 15 minutes. Press Finish to plant it and count the time.":"Set your minutes and start the timer to grow your tree. Finished sessions count toward that course.";show()}
+
+$("finish").onclick=()=>{
+ if(wStart){watchMs+=Date.now()-wStart;wStart=null}clearInterval(timer);$("start").textContent="Start";
+ const n=Math.floor(watchMs/60000);
+ if(n<1){$("msg").textContent="Study at least a minute to grow a tree.";show();return}
+ const nb=birdsFor(n*60);beep();const bt=nb?` with ${nb} bird${nb>1?"s":""}`:"";
+ if(n>=60){const [k]=plant(30),[k2,c]=plant(n-30,nb);resetWatch();$("msg").textContent=`Nice work! A ${TREES[k][0].toLowerCase()} tree and a ${TREES[k2][0].toLowerCase()} tree${bt} joined your forest. Added ${n} minutes to ${c}.`;return}
+ const [k,c]=plant(n,nb);resetWatch();$("msg").textContent=`Nice work! A ${TREES[k][0].toLowerCase()} tree${bt} joined your forest. Added ${n} minutes to ${c}.`;
+};
+function stop(){clearInterval(timer);end=null;$("start").textContent="Start"}
+function setTime(){stop();dur=Math.min(240,Math.max(1,Math.round(+$("mins").value)||25));$("mins").value=dur;left=dur*60;show()}
+function beep(){try{const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);g.gain.value=.15;o.frequency.value=660;o.start();o.stop(audio.currentTime+.6)}catch(e){}}
+function tick(){
+ left=Math.max(0,Math.round((end-Date.now())/1000));show();
+ if(left)return;
+ beep();
+ const n=dur,[k,c]=plant(n);setTime();$("msg").textContent=`Time's up! A ${TREES[k][0].toLowerCase()} tree joined your forest. Added ${n} minutes to ${c}.`;
+}
+$("start").onclick=()=>{
+ if(mode==="watch"){
+  if(wStart){watchMs+=Date.now()-wStart;wStart=null;clearInterval(timer);$("start").textContent="Start"}
+  else{try{audio=audio||new AudioContext();audio.resume()}catch(e){}wStart=Date.now();timer=setInterval(show,250);$("start").textContent="Pause"}
+  show();return;
+ }
+ if(end){tick();if(end){stop();show()}return}
+ try{audio=audio||new AudioContext();audio.resume()}catch(e){}
+ end=Date.now()+left*1000;timer=setInterval(tick,250);$("start").textContent="Pause";show();
+};
+$("reset").onclick=resetWatch;
+let armed=false;
+$("clear").onclick=()=>{
+ if(!armed){armed=true;$("clear").textContent="Press again to reset";setTimeout(()=>{armed=false;$("clear").textContent="Reset this week"},4000);return}
+ armed=false;$("clear").textContent="Reset this week";state.mins={};save();drawHours();
+};
+
+for(const [n] of COURSES)$("course").add(new Option(n,n));
+const CLASSES=[["Anatomy",6,"A"],["Med math",3,"A-"],["Foundations",3,"A-"],["Nursing Arts",3,"A-"],["English",3,"A-"],["Communication",3,"A-"]];
+const GRADES={"A":[4,"90%+"],"A-":[3.67,"85%+"],"B+":[3.33,"80%+"],"B":[3,"75%+"],"B-":[2.67,"70%+"]};
+state.grades=state.grades||{};
+function drawGpa(){
+ let pts=0,cr=0;
+ for(const [n,c,d] of CLASSES){const p=GRADES[state.grades[n]||d][0];pts+=p*c;cr+=c}
+ const g=pts/cr;
+ drawMarks();
+ $("gpa").textContent=`Projected term GPA: ${g.toFixed(2)} · ${g>=3.7?"meets your 3.7 target":"below your 3.7 target"}`;
+}
+const SEL={};
+for(const [n,c,d] of CLASSES){
+ const row=document.createElement("label");row.style.cssText="display:flex;gap:10px;align-items:center;margin-bottom:8px";
+ const name=document.createElement("span");name.style.flex="1";name.textContent=`${n} (${c} credits)`;
+ const sel=document.createElement("select");sel.style.width="150px";
+ for(const k in GRADES)sel.add(new Option(`${k} (${GRADES[k][1]})`,k));
+ sel.value=state.grades[n]||d;SEL[n]=sel;
+ sel.onchange=()=>{state.grades[n]=sel.value;save();drawGpa()};
+ row.append(name,sel);$("grades").append(row);
+}
+function letter(p){return p>=95?"A+":p>=90?"A":p>=85?"A-":p>=80?"B+":p>=75?"B":p>=70?"B-":"below B-"}
+function drawMarks(){
+ state.marks=state.marks||{};
+ const box=$("standing"),list=$("marks");box.innerHTML="";list.innerHTML="";
+ for(const [n,,d] of CLASSES){
+  const items=state.marks[n]||[],target=state.grades[n]||d,need=parseFloat(GRADES[target][1]);
+  const w=items.reduce((a,m)=>a+m.w,0),earned=items.reduce((a,m)=>a+m.s*m.w/100,0);
+  let text="No marks yet";
+  if(w>0){
+   const now=earned/w*100;
+   if(w>=99.99)text=`Final grade ${now.toFixed(1)}% (${letter(now)})`;
+   else{
+    const rest=(need-earned)/(100-w)*100;
+    text=`${now.toFixed(1)}% so far (${letter(now)}), ${+w.toFixed(2)}% of course marked. `+(rest>100?`${target} is out of reach without bonus marks.`:rest<=0?`${target} is already secured.`:`Average ${rest.toFixed(1)}% on the rest for ${target}.`);
+   }
+  }
+  const row=document.createElement("div");row.style.cssText="padding:8px 0;border-bottom:1px solid var(--line)";
+  const b=document.createElement("strong");b.textContent=n+": ";row.append(b,text);box.append(row);
+  items.forEach((m,i)=>{
+   const r=document.createElement("div");r.style.cssText="display:flex;gap:10px;align-items:center;margin-top:6px";
+   const s=document.createElement("span");s.style.flex="1";s.textContent=`${n} · ${m.name}: ${m.s}% (worth ${m.w}%)`;
+   const x=document.createElement("button");x.textContent="×";x.setAttribute("aria-label",`Delete ${m.name} from ${n}`);
+   x.onclick=()=>{items.splice(i,1);save();drawMarks()};
+   r.append(s,x);list.append(r);
+  });
+ }
+}
+for(const [n] of CLASSES)$("mcourse").add(new Option(n,n));
+$("markform").onsubmit=e=>{
+ e.preventDefault();
+ const n=$("mcourse").value,s=parseFloat($("mscore").value),w=parseFloat($("mweight").value);
+ const items=state.marks[n]||(state.marks[n]=[]);
+ if(!(s>=0&&s<=100&&w>0))return;
+ if(items.reduce((a,m)=>a+m.w,0)+w>100.01){$("markmsg").textContent=`That would put ${n} over 100% total weight. Check the weights.`;return}
+ items.push({name:$("mname").value.trim()||"Assessment",s,w});save();drawMarks();
+ $("mname").value=$("mscore").value=$("mweight").value="";$("markmsg").textContent=`Added to ${n}.`;
+};
+drawGpa();drawHours();drawForest();show();
+function redrawAll(){for(const [n,,d] of CLASSES)SEL[n].value=state.grades[n]||d;drawGpa();drawHours();drawForest();if(window.drawAnki)drawAnki()}
+</script>
+<script>
+{
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],C={Foundations:"found",Anatomy:"anat","Med math":"math","Nursing Arts":"arts",English:"eng",Communication:"comm","Flexible study":"na"};
+const S=7.5,E=20,PX=36;
+const W=[
+[1,"7:30","13:00","na"],[3,"15:00","18:00","na"],[5,"7:30","14:00","na"],[5,"16:00","17:00","na"],
+[0,"8:00","9:20","class","Foundations"],[0,"10:00","11:20","class","Foundations"],[0,"14:00","16:50","class","Anatomy"],[1,"14:00","16:50","class","Anatomy"],
+[2,"8:00","10:50","class","Med math"],[2,"12:30","15:20","class","Communication"],[4,"8:00","10:50","class","Nursing Arts"],[4,"12:30","15:20","class","English"],
+[0,"11:20","12:00","brk"],[0,"16:50","17:30","brk"],[1,"16:50","17:30","brk"],[2,"15:20","16:00","brk"],[4,"15:20","16:00","brk"],
+[0,"12:00","13:30","study","Foundations"],[0,"17:30","19:30","study","Anatomy","Make cards, use study guide"],[1,"17:30","19:30","study","Anatomy","Make cards, use study guide"],
+[2,"16:00","17:30","study","Med math"],[2,"17:30","19:00","study","Nursing Arts"],
+[3,"8:00","10:00","study","Anatomy","Use study guide and explain from memory"],[3,"10:00","11:30","study","Med math"],[3,"11:30","13:00","study","English"],[3,"18:15","20:00","study","Communication"],
+[4,"16:00","17:30","study","Foundations"],[4,"17:30","19:30","study","Nursing Arts"],
+[5,"14:00","16:00","study","Anatomy","Anki review"],
+[6,"8:00","10:00","study","Anatomy","Practice questions on the week"],[6,"10:15","11:45","study","Med math"],[6,"17:00","20:00","study","Flexible study","Any assignment due this week"]];
+const h=s=>{const[a,b]=s.split(":");return +a+b/60};
+const fmt=x=>{const H=Math.floor(x),M=Math.round((x-H)*60);return `${(H+11)%12+1}:${String(M).padStart(2,"0")}`};
+const ap=x=>x<12?"AM":"PM";
+const range=(a,b)=>ap(a)===ap(b)?`${fmt(a)}–${fmt(b)} ${ap(b)}`:`${fmt(a)} ${ap(a)}–${fmt(b)} ${ap(b)}`;
+const y=x=>(x-S)*PX,H=(E-S)*PX;
+let hrs="";for(let k=8;k<=E;k++)hrs+=`<div class="hr" style="top:${y(k)}px"></div>`;
+let g=`<div></div>`+DAYS.map(d=>`<div class="day">${d}</div>`).join("");
+let t="";for(let k=8;k<=E;k++)t+=`<div class="t" style="top:${y(k)}px">${(k+11)%12+1} ${k<12?"AM":"PM"}</div>`;
+g+=`<div class="col" style="height:${H}px;border:0">${t}</div>`;
+g+=DAYS.map((d,i)=>`<div class="col" style="height:${H}px">${hrs}${W.filter(b=>b[0]===i).map(([,a,b,k,n,note])=>{
+ const s=h(a),e=h(b),st=`top:${y(s)+1}px;height:${(e-s)*PX-2}px${n?`;--c:var(--${C[n]})`:""}`;
+ if(k==="brk")return `<div class="b brk" style="${st}">Break · 40 min</div>`;
+ if(k==="na")return `<div class="b na" style="${st}"><strong>Not available</strong>${range(s,e)}</div>`;
+ return `<div class="b ${k}" style="${st}"><strong>${n}</strong>${range(s,e)}${note?`<br>${note}`:""}</div>`;
+}).join("")}</div>`).join("");
+document.getElementById("sched").innerHTML=g;
+}
+</script>
+<script>
+{
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let view=new Date();view.setDate(1);
+function streak(){const a=state.anki||{},d=new Date();if(!a[key(d)])d.setDate(d.getDate()-1);let n=0;while(a[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function toggle(k){const a=state.anki=state.anki||{};if(a[k])delete a[k];else a[k]=1;save();drawAnki()}
+function drawAnki(){
+ const a=state.anki||{},y=view.getFullYear(),m=view.getMonth(),today=key(new Date()),days=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7;
+ $("ankimonth").textContent=`${MON[m]} ${y}`;
+ let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="wd">${d}</div>`).join("")+"<div></div>".repeat(lead);
+ let done=0,past=0;
+ for(let i=1;i<=days;i++){const k=key(new Date(y,m,i)),f=k>today,on=!!a[k];if(on)done++;if(!f)past++;
+  h+=`<button data-k="${k}" class="${on?"done":""}${k===today?" today":""}"${f?" disabled":""} aria-pressed="${on}" aria-label="${MON[m]} ${i}${on?", reviewed":""}">${i}</button>`}
+ $("ankigrid").innerHTML=h;
+ const s=streak();
+ $("ankistats").innerHTML=`<strong>${done} of ${past} days</strong> this month · Streak: <strong>${s} day${s===1?"":"s"}</strong>`;
+ const t=!!a[today];$("ankitoday").textContent=t?"Reviewed today ✓":"I did my reviews today";$("ankitoday").setAttribute("aria-pressed",t);
+ $("ankinext").disabled=y===new Date().getFullYear()&&m===new Date().getMonth();
+}
+$("ankigrid").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)toggle(b.dataset.k)};
+$("ankitoday").onclick=()=>{const n=new Date();view=new Date(n.getFullYear(),n.getMonth(),1);toggle(key(n))};
+$("ankiprev").onclick=()=>{view.setMonth(view.getMonth()-1);drawAnki()};
+$("ankinext").onclick=()=>{view.setMonth(view.getMonth()+1);drawAnki()};
+window.drawAnki=drawAnki;drawAnki();
+}
+</script>
+<script>
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
